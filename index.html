@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF Arranger for Micro Xerox</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#172033;font-family:system-ui,Arial,sans-serif}
+header{background:#172554;color:#fff;padding:25px 16px;text-align:center}header h1{margin:0 0 7px;font-size:clamp(23px,5vw,32px)}header p{margin:0;color:#dbeafe}
+main{max-width:760px;margin:24px auto;padding:0 14px}.panel{background:#fff;padding:22px;border-radius:16px;box-shadow:0 8px 28px #17255412}
+.label{display:block;font-weight:750;margin:0 0 10px}input[type=file]{width:100%;padding:13px;border:1px dashed #94a3b8;border-radius:10px;background:#f8fafc}
+.ratios{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 20px}
+.option{position:relative}.option input{position:absolute;opacity:0}.option label{display:flex;min-height:58px;align-items:center;justify-content:center;border:2px solid #dbe2ee;border-radius:11px;background:#f8fafc;font-weight:850;cursor:pointer}
+.option input:checked+label{border-color:#2563eb;color:#1d4ed8;background:#eff6ff}.option input:focus-visible+label{outline:3px solid #93c5fd}
+button{width:100%;border:0;border-radius:10px;padding:15px;color:white;background:#2563eb;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.hint{color:#64748b;font-size:13px;line-height:1.55}.flash{background:#fff1f2;color:#9f1239;padding:12px;border-radius:8px;margin-bottom:14px}
+.preview{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0}.cell{border:1px solid #94a3b8;border-radius:5px;min-height:45px;display:grid;place-items:center;background:#f8fafc;font-size:13px;font-weight:800}
+.note{background:#eff6ff;padding:13px;border-radius:10px;margin-top:18px;font-size:14px;line-height:1.55}
+@media(max-width:520px){.ratios{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body>
+<header><h1>PDF Arranger for Micro Xerox</h1><p>Create real A4 front-and-back page layouts</p></header>
+<main><section class="panel">
+{% with messages=get_flashed_messages() %}{% for message in messages %}<div class="flash" role="alert">{{message}}</div>{% endfor %}{% endwith %}
+<form method="post" enctype="multipart/form-data">
+<label class="label" for="pdf_file">1. Choose your original PDF</label><input id="pdf_file" name="pdf_file" type="file" accept=".pdf,application/pdf" required>
+<span class="label" style="margin-top:24px">2. Select arrangement</span>
+<div class="ratios" role="radiogroup" aria-label="Arrangement ratio">
+{% for ratio in ratios %}<div class="option"><input type="radio" id="r{{ratio}}" name="ratio" value="{{ratio}}" {% if ratio==6 %}checked{% endif %}><label for="r{{ratio}}">{{ratio}}:1</label></div>{% endfor %}
+</div>
+<div class="hint">The selected ratio means that many reduced pages on the FRONT and the same number on the BACK of each physical A4 sheet.</div>
+<button type="submit">Arrange PDF</button></form>
+<div class="note"><b>Important printing setting</b><br>This app creates the A4 page boxes itself. In Xerox, print the output with <b>1 page per sheet</b> (not 6/8/9/10 pages per sheet), enable double-sided printing, and test one sheet first. Keep scaling at Actual size / Fit to printable area as required by your printer.</div>
+<h3 style="margin-bottom:4px">Example: 9:1 sheet layout</h3><div class="preview">{% for n in range(1,10) %}<div class="cell">{{n}}</div>{% endfor %}</div>
+<p class="hint">Front and back are exported as consecutive A4 pages: page 1 = front of sheet 1, page 2 = back of sheet 1, page 3 = front of sheet 2, page 4 = back of sheet 2, and so on.</p>
+</section></main></body></html>
